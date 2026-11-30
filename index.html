@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Attendance & Earnings Pro</title>
+<style>
+  :root {
+    --primary: #1e3a8a;
+    --primary-light: #3b82f6;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --green: #10b981;
+    --red: #ef4444;
+    --amber: #f59e0b;
+    --purple: #8b5cf6;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: 40px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e40af 100%);
+    color: white;
+    padding: 20px 16px 38px;
+    border-bottom-left-radius: 26px;
+    border-bottom-right-radius: 26px;
+    box-shadow: 0 10px 25px rgba(30, 64, 175, 0.25);
+  }
+
+  .header-container {
+    max-width: 760px;
+    margin: auto;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .profile-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .avatar-wrapper {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #38bdf8, #818cf8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    font-weight: bold;
+    color: #0f172a;
+    border: 3px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+  }
+
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cam-badge {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    background: #ffffff;
+    color: #0f172a;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+
+  .profile-info h1 {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: 0.3px;
+  }
+
+  .profile-info p {
+    margin: 3px 0 0;
+    font-size: 13px;
+    color: #cbd5e1;
+  }
+
+  .profile-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .badge {
+    background: rgba(255, 255, 255, 0.14);
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    color: #e2e8f0;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .action-btn {
+    flex: 1;
+    border: 0;
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: 0.2s;
+  }
+
+  .btn-edit-prof {
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    color: white;
+  }
+
+  .btn-send-thekedar {
+    background: #22c55e;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
+  }
+
+  .action-btn:active {
+    transform: scale(0.96);
+  }
+
+  main {
+    max-width: 760px;
+    margin: -22px auto 0;
+    padding: 0 14px;
+  }
+
+  .month-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--card);
+    padding: 10px 14px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+    margin-bottom: 14px;
+  }
+
+  .month-bar button {
+    border: 0;
+    border-radius: 12px;
+    width: 40px;
+    height: 40px;
+    background: #eff6ff;
+    color: var(--primary-light);
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+
+  #monthName {
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--text);
+  }
+
+  .earnings-banner {
+    background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+    color: white;
+    border-radius: 18px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+  }
+
+  .earnings-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .earnings-banner small {
+    display: block;
+    font-size: 12px;
+    opacity: 0.92;
+    margin-bottom: 2px;
+  }
+
+  .earnings-banner b {
+    font-size: 26px;
+    letter-spacing: 0.5px;
+  }
+
+  .earnings-icon {
+    font-size: 30px;
+    background: rgba(255, 255, 255, 0.2);
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .earnings-breakdown {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 12.5px;
+  }
+
+  .break-item {
+    background: rgba(0, 0, 0, 0.14);
+    padding: 7px 10px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .break-item span {
+    opacity: 0.92;
+  }
+
+  .break-item strong {
+    font-size: 13.5px;
+  }
+
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .stat {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 12px 6px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+    border-bottom: 3px solid transparent;
+  }
+
+  .stat.p-card { border-bottom-color: var(--green); }
+  .stat.a-card { border-bottom-color: var(--red); }
+  .stat.ot-card { border-bottom-color: var(--amber); }
+  .stat.off-card { border-bottom-color: var(--purple); }
+
+  .stat b {
+    display: block;
+    font-size: 21px;
+    margin-bottom: 2px;
+  }
+
+  .stat small {
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .row {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    border: 1.5px solid #e2e8f0;
+    transition: 0.2s;
+  }
+
+  .row.today {
+    border-color: var(--primary-light);
+    background: #f8fafc;
+  }
+
+  .row.saved-row {
+    border-left: 5px solid var(--green);
+  }
+
+  .row.sunday .date strong {
+    color: var(--red);
+  }
+
+  .row-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .date {
+    min-width: 62px;
+  }
+
+  .date strong {
+    display: block;
+    font-size: 16px;
+    color: var(--text);
+  }
+
+  .date small {
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  .today-tag {
+    display: inline-block;
+    background: var(--primary-light);
+    color: white;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 6px;
+    margin-left: 4px;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .status {
+    border: 1.5px solid #cbd5e1;
+    background: #f8fafc;
+    border-radius: 10px;
+    padding: 7px 10px;
+    font-weight: 700;
+    font-size: 12.5px;
+    min-width: 40px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .status:active {
+    transform: scale(0.92);
+  }
+
+  .status[data-s="P"] { color: var(--green); border-color: #a7f3d0; }
+  .status[data-s="A"] { color: var(--red); border-color: #fecaca; }
+  .status[data-s="OT"] { color: #d97706; border-color: #fde68a; }
+  .status[data-s="Off"] { color: var(--purple); border-color: #ddd6fe; }
+
+  .status.active[data-s="P"] { background: var(--green); color: white; border-color: var(--green); }
+  .status.active[data-s="A"] { background: var(--red); color: white; border-color: var(--red); }
+  .status.active[data-s="OT"] { background: var(--amber); color: white; border-color: var(--amber); }
+  .status.active[data-s="Off"] { background: var(--purple); color: white; border-color: var(--purple); }
+
+  .row-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #e2e8f0;
+  }
+
+  .money-inputs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .money {
+    display: flex;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 0 8px;
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .money.p-box {
+    border-color: #6ee7b7;
+    background: #f0fdf4;
+  }
+
+  .money.ot-box {
+    border-color: #fcd34d;
+    background: #fffbeb;
+  }
+
+  .money .tag-lbl {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 5px;
+    border-radius: 6px;
+    margin-right: 4px;
+  }
+
+  .p-box .tag-lbl { background: #dcfce7; color: #15803d; }
+  .ot-box .tag-lbl { background: #fef3c7; color: #b45309; }
+
+  .money span {
+    color: var(--muted);
+    font-weight: bold;
+    font-size: 13px;
+  }
+
+  .money input {
+    width: 100%;
+    padding: 7px 4px;
+    border: 0;
+    background: transparent;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text);
+    outline: none;
+  }
+
+  .save-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .day-total-text {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .day-total-text b {
+    color: var(--text);
+    font-size: 13px;
+  }
+
+  .save-day-btn {
+    background: var(--primary-light);
+    color: white;
+    border: 0;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.2s;
+    flex-shrink: 0;
+    margin-left: auto;
+  }
+
+  .save-day-btn.saved {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #86efac;
+  }
+
+  .save-day-btn:active {
+    transform: scale(0.94);
+  }
+
+  .note {
+    text-align: center;
+    color: var(--muted);
+    margin: 18px 0 10px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .clear {
+    display: block;
+    margin: 10px auto;
+    border: 1px solid #fecaca;
+    border-radius: 12px;
+    padding: 11px 18px;
+    background: #fef2f2;
+    color: var(--red);
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: #0f172a;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: 0.3s ease;
+    z-index: 200;
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(3px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+    overflow-y: auto;
+  }
+
+  .modal-overlay.open {
+    display: flex;
+  }
+
+  .modal {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal h2 {
+    margin: 0 0 14px;
+    font-size: 18px;
+    color: var(--text);
+  }
+
+  .photo-upload-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: #f8fafc;
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px dashed #94a3b8;
+    margin-bottom: 14px;
+  }
+
+  .photo-preview {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: #e2e8f0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .photo-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .photo-upload-box input[type="file"] {
+    font-size: 12px;
+    width: 100%;
+  }
+
+  .form-group {
+    margin-bottom: 11px;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .form-group input, .report-textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 13.5px;
+    outline: none;
+    font-family: inherit;
+  }
+
+  .report-textarea {
+    min-height: 190px;
+    background: #f8fafc;
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  .form-group input:focus {
+    border-color: var(--primary-light);
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+
+  .modal-actions button {
+    flex: 1;
+    padding: 11px;
+    border-radius: 10px;
+    border: 0;
+    font-weight: 600;
+    font-size: 13.5px;
+    cursor: pointer;
+    min-width: 100px;
+  }
+
+  .btn-cancel { background: #e2e8f0; color: #334155; }
+  .btn-save { background: var(--primary-light); color: white; }
+  .btn-wa { background: #22c55e; color: white; }
+
+  @media (max-width: 360px) {
+    .summary {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .earnings-breakdown {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-container">
+    <div class="header-top">
+      <div class="profile-box">
+        <div class="avatar-wrapper" onclick="openProfileModal()" title="फोटो बदलें">
+          <div class="avatar" id="avatarBox">👤</div>
+          <div class="cam-badge">📷</div>
+        </div>
+        <div class="profile-info">
+          <h1 id="dispName">मेरी हाजिरी</h1>
+          <p id="dispRole">अपनी रोज़ की हाजिरी दर्ज करें</p>
+          <div class="profile-badges">
+            <span class="badge" id="dispRate">दिहाड़ी: ₹0/दिन</span>
+            <span class="badge" id="dispThekedar" style="display:none;"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="action-btn btn-edit-prof" onclick="openProfileModal()">✏️ प्रोफाइल व फोटो</button>
+      <button class="action-btn btn-send-thekedar" onclick="sendToThekedar()">📤 ठेकेदार को भेजें</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="month-bar">
+    <button onclick="moveMonth(-1)" aria-label="पिछला महीना">‹</button>
+    <span id="monthName"></span>
+    <button onclick="moveMonth(1)" aria-label="अगला महीना">›</button>
+  </div>
+
+  <div class="earnings-banner">
+    <div class="earnings-top">
+      <div>
+        <small>इस महीने की कुल सेव कमाई</small>
+        <b id="monthEarnings">₹0</b>
+      </div>
+      <div class="earnings-icon">💰</div>
+    </div>
+    <div class="earnings-breakdown">
+      <div class="break-item">
+        <span>🟢 Present (P) कुल:</span>
+        <strong id="pTotalMoney">₹0</strong>
+      </div>
+      <div class="break-item">
+        <span>🟡 Overtime (OT) कुल:</span>
+        <strong id="otTotalMoney">₹0</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="summary">
+    <div class="stat p-card"><b id="pCount" style="color:var(--green)">0</b><small>Present (P)</small></div>
+    <div class="stat a-card"><b id="aCount" style="color:var(--red)">0</b><small>Absent (A)</small></div>
+    <div class="stat ot-card"><b id="otCount" style="color:var(--amber)">0</b><small>Overtime (OT)</small></div>
+    <div class="stat off-card"><b id="offCount" style="color:var(--purple)">0</b><small>Off / छुट्टी</small></div>
+  </div>
+
+  <div class="list" id="days"></div>
+
+  <p class="note">
+    💡 <b>नियम:</b> <b>P</b> और <b>OT</b> की कमाई अलग-अलग लिखें और <b>Save</b> दबाएं। <b>A</b> या <b>Off</b> दबाकर Save करने पर उस दिन की कमाई व हाजिरी साफ हो जाएगी।
+  </p>
+  <button class="clear" onclick="clearMonth()">🗑️ इस महीने का पूरा रिकॉर्ड साफ करें</button>
+</main>
+
+<div class="toast" id="toast">✅ रिकॉर्ड सेव हो गया!</div>
+
+<!-- Profile Edit Modal -->
+<div class="modal-overlay" id="profileModal">
+  <div class="modal">
+    <h2>👤 प्रोफाइल और ठेकेदार की डिटेल</h2>
+
+    <div class="photo-upload-box">
+      <div class="photo-preview" id="modalPhotoPreview">👤</div>
+      <div>
+        <label style="font-size:12px;font-weight:600;display:block;margin-bottom:4px;">फोटो चुनें (गैलरी से)</label>
+        <input type="file" id="inPhoto" accept="image/*" onchange="handlePhotoUpload(event)">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>जिसकी हाजिरी लग रही है उसका नाम</label>
+      <input type="text" id="inName" placeholder="जैसे: शोएब अख्तर">
+    </div>
+    <div class="form-group">
+      <label>काम / पद (Work Role)</label>
+      <input type="text" id="inRole" placeholder="जैसे: मिस्त्री / हेल्पर / कारीगर">
+    </div>
+    <div class="form-group">
+      <label>रोज़ की दिहाड़ी (P का सामान्य रेट ₹ में)</label>
+      <input type="number" id="inRate" placeholder="जैसे: 600">
+    </div>
+    <div class="form-group">
+      <label>ठेकेदार का नाम</label>
+      <input type="text" id="inThekedarName" placeholder="जैसे: रमेश ठेकेदार">
+    </div>
+    <div class="form-group">
+      <label>ठेकेदार का WhatsApp नंबर (10 अंकों का)</label>
+      <input type="tel" id="inThekedarPhone" placeholder="जैसे: 9876543210">
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeProfileModal()">रद्द करें</button>
+      <button class="btn-save" onclick="saveProfile()">सेव करें</button>
+    </div>
+  </div>
+</div>
+
+<!-- Report Share Modal -->
+<div class="modal-overlay" id="reportModal">
+  <div class="modal">
+    <h2>📤 ठेकेदार को भेजने की रिपोर्ट</h2>
+    <p style="font-size:12px;color:var(--muted);margin:-6px 0 10px;">
+      रिपोर्ट कॉपी हो गई है। आप नीचे <b>WhatsApp खोलें</b> दबा सकते हैं या सीधे WhatsApp में जाकर <b>Paste</b> कर सकते हैं।
+    </p>
+    <textarea class="report-textarea" id="reportTextBox" readonly></textarea>
+    <div class="modal-actions">
+      <button class="btn-save" onclick="copyReportText()">📋 दोबारा कॉपी करें</button>
+      <button class="btn-wa" id="openWaLinkBtn" onclick="openExternalWhatsApp()">💬 WhatsApp खोलें</button>
+      <button class="btn-cancel" onclick="closeReportModal()">बंद करें</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /** @typedef {"P" | "A" | "OT" | "Off"} StatusTag */
+  /** @typedef {{ p: number, ot: number }} DayEarnings */
+  /** @typedef {{ p: string, ot: string }} DraftDayEarnings */
+  /** @typedef {{ name: string, role: string, rate: string, thekedarName: string, thekedarPhone: string, photo: string }} UserProfile */
+
+  /** @type {StatusTag[]} */
+  const labels = ["P", "A", "OT", "Off"];
+
+  /** @type {Date} */
+  let view = new Date();
+  view.setDate(1);
+
+  /** @type {Date} */
+  const todayObj = new Date();
+
+  /** @type {Record<string, StatusTag[]>} */
+  let records = {};
+
+  /** @type {Record<string, DayEarnings>} */
+  let earnings = {};
+
+  /** @type {Record<string, StatusTag[]>} */
+  let draftRecords = {};
+
+  /** @type {Record<string, DraftDayEarnings>} */
+  let draftEarnings = {};
+
+  /** @type {string} */
+  let tempPhotoData = "";
+
+  /** @type {string} */
+  let currentWaUrl = "";
+
+  /** @type {UserProfile} */
+  let profile = {
+    name: "मेरी हाजिरी",
+    role: "डेली वर्क और कमाई ट्रैकर",
+    rate: "",
+    thekedarName: "",
+    thekedarPhone: "",
+    photo: ""
+  };
+
+  try {
+    const rawRec = /** @type {Record<string, unknown>} */ (JSON.parse(localStorage.getItem("myAttendanceRecords") || "{}") || {});
+    Object.keys(rawRec).forEach((/** @type {string} */ k) => {
+      const val = rawRec[k];
+      if (Array.isArray(val)) {
+        records[k] = /** @type {StatusTag[]} */ (val.filter((/** @type {unknown} */ item) =>
+          item === "P" || item === "A" || item === "OT" || item === "Off"
+        ));
+      } else if (typeof val === "string" && (val === "P" || val === "A" || val === "OT" || val === "Off")) {
+        records[k] = [val];
+      }
+    });
+  } catch (_e) {}
+
+  try {
+    const rawEarn = /** @type {Record<string, unknown>} */ (JSON.parse(localStorage.getItem("myAttendanceEarnings") || "{}") || {});
+    Object.keys(rawEarn).forEach((/** @type {string} */ k) => {
+      const val = rawEarn[k];
+      if (val && typeof val === "object") {
+        const obj = /** @type {{ p?: unknown, ot?: unknown }} */ (val);
+        earnings[k] = {
+          p: obj.p !== undefined ? Number(obj.p) || 0 : 0,
+          ot: obj.ot !== undefined ? Number(obj.ot) || 0 : 0
+        };
+      } else if (val !== undefined && val !== "") {
+        earnings[k] = { p: Number(val) || 0, ot: 0 };
+      }
+    });
+  } catch (_e) {}
+
+  try {
+    const savedProfile = /** @type {Partial<UserProfile> | null} */ (JSON.parse(localStorage.getItem("myAttendanceProfile") || "null"));
+    if (savedProfile && typeof savedProfile === "object") {
+      profile = { ...profile, ...savedProfile };
+    }
+  } catch (_e) {}
+
+  /**
+   * @param {string} msg
+   * @returns {void}
+   */
+  function showToast(msg) {
+    const t = /** @type {HTMLElement | null} */ (document.getElementById("toast"));
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("show");
+    window.setTimeout(() => t.classList.remove("show"), 2400);
+  }
+
+  /**
+   * @param {number} y
+   * @param {number} m
+   * @param {number} d
+   * @returns {string}
+   */
+  function key(y, m, d) {
+    return y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+  }
+
+  /**
+   * @returns {void}
+   */
+  function saveStorage() {
+    localStorage.setItem("myAttendanceRecords", JSON.stringify(records));
+    localStorage.setItem("myAttendanceEarnings", JSON.stringify(earnings));
+  }
+
+  /**
+   * @param {number} n
+   * @returns {string}
+   */
+  function money(n) {
+    return "₹" + Number(n || 0).toLocaleString("en-IN");
+  }
+
+  /**
+   * @param {Event} event
+   * @returns {void}
+   */
+  function handlePhotoUpload(event) {
+    const inputEl = /** @type {HTMLInputElement | null} */ (event.target);
+    const file = inputEl && inputEl.files ? inputEl.files[0] : undefined;
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (/** @type {ProgressEvent<FileReader>} */ e) => {
+      const result = e.target ? e.target.result : null;
+      if (typeof result !== "string") return;
+
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const maxSize = 200;
+        let w = img.width;
+        let h = img.height;
+        if (w > h) {
+          if (w > maxSize) {
+            h *= maxSize / w;
+            w = maxSize;
+          }
+        } else {
+          if (h > maxSize) {
+            w *= maxSize / h;
+            h = maxSize;
+          }
+        }
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        if (ctx) {
+          ctx.drawImage(img, 0, 0, w, h);
+        }
+        tempPhotoData = canvas.toDataURL("image/jpeg", 0.8);
+        const preview = document.getElementById("modalPhotoPreview");
+        if (preview) {
+          preview.innerHTML = `<img src="${tempPhotoData}" alt="Profile">`;
+        }
+      };
+      img.src = result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  /**
+   * @returns {void}
+   */
+  function renderProfile() {
+    const name = profile.name.trim() || "मेरी हाजिरी";
+    const dispName = document.getElementById("dispName");
+    const dispRole = document.getElementById("dispRole");
+    const avatarBox = document.getElementById("avatarBox");
+    const dispRate = document.getElementById("dispRate");
+    const tkEl = document.getElementById("dispThekedar");
+
+    if (dispName) dispName.textContent = name;
+    if (dispRole) dispRole.textContent = profile.role.trim() || "डेली वर्क और कमाई ट्रैकर";
+
+    if (avatarBox) {
+      if (profile.photo) {
+        avatarBox.innerHTML = `<img src="${profile.photo}" alt="Photo">`;
+      } else {
+        avatarBox.textContent = name.charAt(0).toUpperCase() || "👤";
+      }
+    }
+
+    const rateVal = Number(profile.rate) || 0;
+    if (dispRate) {
+      dispRate.textContent = rateVal > 0 ? `दिहाड़ी (P): ₹${rateVal}/दिन` : "दिहाड़ी सेट करें";
+    }
+
+    if (tkEl) {
+      if (profile.thekedarName || profile.thekedarPhone) {
+        tkEl.style.display = "inline-block";
+        tkEl.textContent = "👷 ठेकेदार: " + (profile.thekedarName || profile.thekedarPhone);
+      } else {
+        tkEl.style.display = "none";
+      }
+    }
+  }
+
+  /**
+   * @returns {void}
+   */
+  function openProfileModal() {
+    const inName = /** @type {HTMLInputElement | null} */ (document.getElementById("inName"));
+    const inRole = /** @type {HTMLInputElement | null} */ (document.getElementById("inRole"));
+    const inRate = /** @type {HTMLInputElement | null} */ (document.getElementById("inRate"));
+    const inTkName = /** @type {HTMLInputElement | null} */ (document.getElementById("inThekedarName"));
+    const inTkPhone = /** @type {HTMLInputElement | null} */ (document.getElementById("inThekedarPhone"));
+    const preview = document.getElementById("modalPhotoPreview");
+    const modal = document.getElementById("profileModal");
+
+    if (inName) inName.value = profile.name === "मेरी हाजिरी" ? "" : profile.name;
+    if (inRole) inRole.value = profile.role === "डेली वर्क और कमाई ट्रैकर" ? "" : profile.role;
+    if (inRate) inRate.value = profile.rate || "";
+    if (inTkName) inTkName.value = profile.thekedarName || "";
+    if (inTkPhone) inTkPhone.value = profile.thekedarPhone || "";
+
+    tempPhotoData = profile.photo || "";
+    if (preview) {
+      preview.innerHTML = tempPhotoData ? `<img src="${tempPhotoData}">` : "👤";
+    }
+    if (modal) modal.classList.add("open");
+  }
+
+  /**
+   * @returns {void}
+   */
+  function closeProfileModal() {
+    const modal = document.getElementById("profileModal");
+    if (modal) modal.classList.remove("open");
+  }
+
+  /**
+   * @returns {void}
+   */
+  function saveProfile() {
+    const inName = /** @type {HTMLInputElement | null} */ (document.getElementById("inName"));
+    const inRole = /** @type {HTMLInputElement | null} */ (document.getElementById("inRole"));
+    const inRate = /** @type {HTMLInputElement | null} */ (document.getElementById("inRate"));
+    const inTkName = /** @type {HTMLInputElement | null} */ (document.getElementById("inThekedarName"));
+    const inTkPhone = /** @type {HTMLInputElement | null} */ (document.getElementById("inThekedarPhone"));
+
+    profile.name = (inName ? inName.value.trim() : "") || "मेरी हाजिरी";
+    profile.role = (inRole ? inRole.value.trim() : "") || "डेली वर्क और कमाई ट्रैकर";
+    profile.rate = inRate ? inRate.value.trim() : "";
+    profile.thekedarName = inTkName ? inTkName.value.trim() : "";
+    profile.thekedarPhone = inTkPhone ? inTkPhone.value.trim() : "";
+    profile.photo = tempPhotoData;
+
+    localStorage.setItem("myAttendanceProfile", JSON.stringify(profile));
+    renderProfile();
+    closeProfileModal();
+    showToast("✅ प्रोफाइल और फोटो सेव हो गई!");
+  }
+
+  /**
+   * @param {StatusTag[] | undefined} a
+   * @param {StatusTag[] | undefined} b
+   * @returns {boolean}
+   */
+  function arraysEqual(a, b) {
+    const arrA = Array.isArray(a) ? [...a].sort() : [];
+    const arrB = Array.isArray(b) ? [...b].sort() : [];
+    return JSON.stringify(arrA) === JSON.stringify(arrB);
+  }
+
+  /**
+   * @param {Record<string, DayEarnings | DraftDayEarnings>} sourceObj
+   * @param {string} k
+   * @returns {DraftDayEarnings}
+   */
+  function getEarnObj(sourceObj, k) {
+    const val = sourceObj[k];
+    if (!val) return { p: "", ot: "" };
+    return {
+      p: val.p !== undefined && val.p !== "" ? String(val.p) : "",
+      ot: val.ot !== undefined && val.ot !== "" ? String(val.ot) : ""
+    };
+  }
+
+  /**
+   * @returns {void}
+   */
+  function render() {
+    const y = view.getFullYear();
+    const m = view.getMonth();
+    const total = new Date(y, m + 1, 0).getDate();
+
+    const monthNameEl = document.getElementById("monthName");
+    if (monthNameEl) {
+      monthNameEl.textContent = view.toLocaleDateString("hi-IN", {
+        month: "long",
+        year: "numeric"
+      });
+    }
+
+    const host = document.getElementById("days");
+    if (!host) return;
+    host.innerHTML = "";
+
+    /** @type {{ P: number, A: number, OT: number, Off: number }} */
+    const counts = { P: 0, A: 0, OT: 0, Off: 0 };
+
+    for (let d = 1; d <= total; d++) {
+      const k = key(y, m, d);
+      const savedList = Array.isArray(records[k]) ? records[k] : [];
+      savedList.forEach((/** @type {StatusTag} */ tag) => {
+        counts[tag]++;
+      });
+
+      const savedEarn = getEarnObj(earnings, k);
+      const currentList = Object.prototype.hasOwnProperty.call(draftRecords, k) ? draftRecords[k] : [...savedList];
+      const currentEarn = Object.prototype.hasOwnProperty.call(draftEarnings, k) ? draftEarnings[k] : { ...savedEarn };
+
+      const hasAnySavedData = savedList.length > 0 || (Number(savedEarn.p) > 0 || Number(savedEarn.ot) > 0);
+      const isSynced =
+        hasAnySavedData &&
+        arraysEqual(currentList, savedList) &&
+        String(currentEarn.p) === String(savedEarn.p) &&
+        String(currentEarn.ot) === String(savedEarn.ot);
+
+      const date = new Date(y, m, d);
+      const isToday = (d === todayObj.getDate() && m === todayObj.getMonth() && y === todayObj.getFullYear());
+      const isSunday = date.getDay() === 0;
+
+      const row = document.createElement("div");
+      row.className = "row" + (isToday ? " today" : "") + (isSunday ? " sunday" : "") + (hasAnySavedData ? " saved-row" : "");
+
+      const rowTop = document.createElement("div");
+      rowTop.className = "row-top";
+
+      const dateBox = document.createElement("div");
+      dateBox.className = "date";
+      const strong = document.createElement("strong");
+      strong.innerHTML = String(d).padStart(2, "0") + (isToday ? '<span class="today-tag">आज</span>' : '');
+      const small = document.createElement("small");
+      small.textContent = date.toLocaleDateString("hi-IN", { weekday: "short" });
+      dateBox.append(strong, small);
+
+      const group = document.createElement("div");
+      group.className = "buttons";
+
+      labels.forEach((/** @type {StatusTag} */ s) => {
+        const isActive = currentList.includes(s);
+        const b = document.createElement("button");
+        b.className = "status" + (isActive ? " active" : "");
+        b.dataset.s = s;
+        b.textContent = s;
+
+        b.onclick = () => {
+          const defaultRate = Number(profile.rate) || 0;
+          /** @type {StatusTag[]} */
+          let nextList = [...currentList];
+          /** @type {DraftDayEarnings} */
+          let nextEarn = { ...currentEarn };
+
+          if (s === "A" || s === "Off") {
+            nextList = isActive ? [] : [s];
+            nextEarn = { p: "", ot: "" };
+          } else {
+            nextList = nextList.filter((/** @type {StatusTag} */ item) => item !== "A" && item !== "Off");
+            if (isActive) {
+              nextList = nextList.filter((/** @type {StatusTag} */ item) => item !== s);
+              if (s === "P" && Number(nextEarn.p) === defaultRate) nextEarn.p = "";
+              if (s === "OT") nextEarn.ot = "";
+            } else {
+              nextList.push(s);
+              if (s === "P" && defaultRate > 0 && nextEarn.p === "") {
+                nextEarn.p = String(defaultRate);
+              }
+            }
+          }
+
+          draftRecords[k] = nextList;
+          draftEarnings[k] = nextEarn;
+          render();
+        };
+        group.appendChild(b);
+      });
+
+      rowTop.append(dateBox, group);
+
+      const rowBottom = document.createElement("div");
+      rowBottom.className = "row-bottom";
+
+      const moneyInputs = document.createElement("div");
+      moneyInputs.className = "money-inputs";
+
+      const saveBar = document.createElement("div");
+      saveBar.className = "save-bar";
+
+      const dayTotalEl = document.createElement("div");
+      dayTotalEl.className = "day-total-text";
+
+      const saveBtn = document.createElement("button");
+      saveBtn.className = "save-day-btn" + (isSynced ? " saved" : "");
+      saveBtn.innerHTML = isSynced ? "✓ Saved" : "💾 Save";
+
+      /**
+       * @returns {void}
+       */
+      function updateDayTotalDisplay() {
+        const activeE = Object.prototype.hasOwnProperty.call(draftEarnings, k) ? draftEarnings[k] : currentEarn;
+        const pAmt = Number(activeE.p) || 0;
+        const otAmt = Number(activeE.ot) || 0;
+        const sumDay = pAmt + otAmt;
+        if (sumDay > 0) {
+          dayTotalEl.innerHTML = `दिन का कुल: <b>${money(sumDay)}</b> (P: ₹${pAmt} + OT: ₹${otAmt})`;
+        } else {
+          dayTotalEl.innerHTML = `दिन का कुल: <b>₹0</b>`;
+        }
+      }
+
+      if (currentList.includes("P") || Number(currentEarn.p) > 0) {
+        const pBox = document.createElement("div");
+        pBox.className = "money p-box";
+        const pTag = document.createElement("span");
+        pTag.className = "tag-lbl";
+        pTag.textContent = "P";
+        const pRupee = document.createElement("span");
+        pRupee.textContent = "₹";
+        const pInput = document.createElement("input");
+        pInput.type = "number";
+        pInput.min = "0";
+        pInput.placeholder = "P कमाई";
+        pInput.value = currentEarn.p;
+        pInput.oninput = () => {
+          const baseEarn = Object.prototype.hasOwnProperty.call(draftEarnings, k) ? draftEarnings[k] : currentEarn;
+          draftEarnings[k] = { ...baseEarn, p: pInput.value.trim() };
+          updateDayTotalDisplay();
+          saveBtn.classList.remove("saved");
+          saveBtn.innerHTML = "💾 Save";
+        };
+        pBox.append(pTag, pRupee, pInput);
+        moneyInputs.appendChild(pBox);
+      }
+
+      if (currentList.includes("OT") || Number(currentEarn.ot) > 0) {
+        const otBox = document.createElement("div");
+        otBox.className = "money ot-box";
+        const otTag = document.createElement("span");
+        otTag.className = "tag-lbl";
+        otTag.textContent = "OT";
+        const otRupee = document.createElement("span");
+        otRupee.textContent = "₹";
+        const otInput = document.createElement("input");
+        otInput.type = "number";
+        otInput.min = "0";
+        otInput.placeholder = "OT कमाई";
+        otInput.value = currentEarn.ot;
+        otInput.oninput = () => {
+          const baseEarn = Object.prototype.hasOwnProperty.call(draftEarnings, k) ? draftEarnings[k] : currentEarn;
+          draftEarnings[k] = { ...baseEarn, ot: otInput.value.trim() };
+          updateDayTotalDisplay();
+          saveBtn.classList.remove("saved");
+          saveBtn.innerHTML = "💾 Save";
+        };
+        otBox.append(otTag, otRupee, otInput);
+        moneyInputs.appendChild(otBox);
+      }
+
+      updateDayTotalDisplay();
+
+      saveBtn.onclick = () => {
+        const finalList = Object.prototype.hasOwnProperty.call(draftRecords, k) ? draftRecords[k] : [...savedList];
+        const finalEarn = Object.prototype.hasOwnProperty.call(draftEarnings, k) ? draftEarnings[k] : { ...savedEarn };
+
+        if (finalList.includes("A") || finalList.includes("Off")) {
+          /** @type {StatusTag[]} */
+          const chosen = finalList.includes("A") ? ["A"] : ["Off"];
+          records[k] = chosen;
+          delete earnings[k];
+          showToast(`🧹 ${String(d).padStart(2, "0")} तारीख (${chosen[0]}) साफ होकर सेव!`);
+        } else {
+          const pVal = Math.max(0, Number(finalEarn.p) || 0);
+          const otVal = Math.max(0, Number(finalEarn.ot) || 0);
+
+          if (finalList.length > 0) records[k] = finalList;
+          else delete records[k];
+
+          if (pVal > 0 || otVal > 0) {
+            earnings[k] = { p: pVal, ot: otVal };
+          } else {
+            delete earnings[k];
+          }
+          showToast(`✅ ${String(d).padStart(2, "0")} तारीख सेव (P: ₹${pVal}, OT: ₹${otVal})`);
+        }
+
+        delete draftRecords[k];
+        delete draftEarnings[k];
+        saveStorage();
+        render();
+      };
+
+      saveBar.append(dayTotalEl, saveBtn);
+      if (moneyInputs.children.length > 0) {
+        rowBottom.append(moneyInputs, saveBar);
+      } else {
+        rowBottom.append(saveBar);
+      }
+
+      row.append(rowTop, rowBottom);
+      host.appendChild(row);
+    }
+
+    const pCountEl = document.getElementById("pCount");
+    const aCountEl = document.getElementById("aCount");
+    const otCountEl = document.getElementById("otCount");
+    const offCountEl = document.getElementById("offCount");
+
+    if (pCountEl) pCountEl.textContent = String(counts.P);
+    if (aCountEl) aCountEl.textContent = String(counts.A);
+    if (otCountEl) otCountEl.textContent = String(counts.OT);
+    if (offCountEl) offCountEl.textContent = String(counts.Off);
+
+    const prefix = key(y, m, 1).slice(0, 7) + "-";
+    let monthP = 0;
+    let monthOT = 0;
+
+    Object.entries(earnings).forEach((/** @type {[string, DayEarnings]} */ [k, v]) => {
+      if (k.startsWith(prefix) && v && typeof v === "object") {
+        monthP += Number(v.p) || 0;
+        monthOT += Number(v.ot) || 0;
+      }
+    });
+
+    const pTotalEl = document.getElementById("pTotalMoney");
+    const otTotalEl = document.getElementById("otTotalMoney");
+    const monthEarnEl = document.getElementById("monthEarnings");
+
+    if (pTotalEl) pTotalEl.textContent = money(monthP);
+    if (otTotalEl) otTotalEl.textContent = money(monthOT);
+    if (monthEarnEl) monthEarnEl.textContent = money(monthP + monthOT);
+  }
+
+  /**
+   * @param {number} n
+   * @returns {void}
+   */
+  function moveMonth(n) {
+    view.setMonth(view.getMonth() + n);
+    render();
+  }
+
+  /**
+   * @returns {void}
+   */
+  function sendToThekedar() {
+    const y = view.getFullYear();
+    const m = view.getMonth();
+    const total = new Date(y, m + 1, 0).getDate();
+    const monthLabel = view.toLocaleDateString("hi-IN", { month: "long", year: "numeric" });
+
+    let pCount = 0;
+    let aCount = 0;
+    let otCount = 0;
+    let offCount = 0;
+    let totalP = 0;
+    let totalOT = 0;
+    /** @type {string[]} */
+    const dailyLines = [];
+
+    for (let d = 1; d <= total; d++) {
+      const k = key(y, m, d);
+      const stList = Array.isArray(records[k]) ? records[k] : [];
+      const eObj = earnings[k] || { p: 0, ot: 0 };
+      const pAmt = Number(eObj.p) || 0;
+      const otAmt = Number(eObj.ot) || 0;
+      const daySum = pAmt + otAmt;
+
+      if (stList.length > 0 || daySum > 0) {
+        if (stList.includes("P")) pCount++;
+        if (stList.includes("A")) aCount++;
+        if (stList.includes("OT")) otCount++;
+        if (stList.includes("Off")) offCount++;
+
+        totalP += pAmt;
+        totalOT += otAmt;
+
+        const statusText = stList.length > 0 ? stList.join(" + ") : "-";
+        /** @type {string[]} */
+        const earnParts = [];
+        if (pAmt > 0) earnParts.push(`P: ₹${pAmt}`);
+        if (otAmt > 0) earnParts.push(`OT: ₹${otAmt}`);
+        const earnText = earnParts.length > 0 ? `${earnParts.join(", ")} (कुल ₹${daySum})` : `₹0`;
+
+        dailyLines.push(`${String(d).padStart(2, "0")} तारीख: ${statusText} | ${earnText}`);
+      }
+    }
+
+    if (dailyLines.length === 0) {
+      window.alert("इस महीने में अभी तक कोई हाजिरी सेव नहीं की गई है!");
+      return;
+    }
+
+    const workerName = profile.name || "वर्कर";
+    const tkName = profile.thekedarName ? `नमस्ते ${profile.thekedarName} जी,\n` : "नमस्ते ठेकेदार जी,\n";
+
+    let msg = `${tkName}हाजिरी और हिसाब रिपोर्ट (${monthLabel})\n`;
+    msg += `नाम: ${workerName}\n`;
+    if (profile.role) msg += `काम: ${profile.role}\n`;
+    msg += `--------------------------\n`;
+    msg += `Present (P): ${pCount} दिन | कमाई: ₹${totalP.toLocaleString("en-IN")}\n`;
+    msg += `Overtime (OT): ${otCount} दिन | कमाई: ₹${totalOT.toLocaleString("en-IN")}\n`;
+    msg += `Absent (A): ${aCount} दिन\n`;
+    msg += `Off/छुट्टी: ${offCount} दिन\n`;
+    msg += `महीने की कुल कमाई: ₹${(totalP + totalOT).toLocaleString("en-IN")}\n`;
+    msg += `--------------------------\n`;
+    msg += `तारीखवार विवरण:\n` + dailyLines.join("\n");
+
+    let phone = (profile.thekedarPhone || "").replace(/\D/g, "");
+    if (phone.length === 10) phone = "91" + phone;
+
+    const encoded = encodeURIComponent(msg);
+    currentWaUrl = phone
+      ? `https://api.whatsapp.com/send?phone=${phone}&text=${encoded}`
+      : `https://api.whatsapp.com/send?text=${encoded}`;
+
+    const box = /** @type {HTMLTextAreaElement | null} */ (document.getElementById("reportTextBox"));
+    const modal = document.getElementById("reportModal");
+    if (box) box.value = msg;
+    if (modal) modal.classList.add("open");
+    copyReportText(true);
+  }
+
+  /**
+   * @param {boolean} [silent]
+   * @returns {void}
+   */
+  function copyReportText(silent = false) {
+    const box = /** @type {HTMLTextAreaElement | null} */ (document.getElementById("reportTextBox"));
+    if (!box) return;
+    box.select();
+    box.setSelectionRange(0, 99999);
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(box.value);
+      } else {
+        document.execCommand("copy");
+      }
+    } catch (_e) {
+      document.execCommand("copy");
+    }
+    if (!silent) showToast("📋 रिपोर्ट कॉपी हो गई!");
+    else showToast("📋 रिपोर्ट कॉपी हो गई! अब WhatsApp में पेस्ट कर सकते हैं।");
+  }
+
+  /**
+   * @returns {void}
+   */
+  function openExternalWhatsApp() {
+    if (!currentWaUrl) return;
+    window.open(currentWaUrl, "_blank");
+  }
+
+  /**
+   * @returns {void}
+   */
+  function closeReportModal() {
+    const modal = document.getElementById("reportModal");
+    if (modal) modal.classList.remove("open");
+  }
+
+  /**
+   * @returns {void}
+   */
+  function clearMonth() {
+    if (!window.confirm("क्या इस महीने की पूरी हाजिरी और कमाई साफ करनी है?")) return;
+    const prefix = key(view.getFullYear(), view.getMonth(), 1).slice(0, 7) + "-";
+    Object.keys(records).forEach((/** @type {string} */ k) => {
+      if (k.startsWith(prefix)) delete records[k];
+    });
+    Object.keys(earnings).forEach((/** @type {string} */ k) => {
+      if (k.startsWith(prefix)) delete earnings[k];
+    });
+    draftRecords = {};
+    draftEarnings = {};
+    saveStorage();
+    render();
+    showToast("🗑️ इस महीने का रिकॉर्ड साफ हो गया");
+  }
+
+  renderProfile();
+  render();
+</script>
+</body>
+</html>
